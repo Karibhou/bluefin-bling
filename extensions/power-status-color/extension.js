@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
