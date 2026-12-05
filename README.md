@@ -24,7 +24,8 @@ bluefin-bling/
 │   ├── power-status-color/    # Quick Settings power button status styling
 │   │   ├── metadata.json
 │   │   ├── extension.js
-│   │   └── stylesheet.css
+│   │   ├── stylesheet.css
+│   │   └── LICENSE
 │   └── syncthing-toggle/      # Sync Folder peer sharing quick settings toggle
 │       ├── metadata.json
 │       ├── extension.js
