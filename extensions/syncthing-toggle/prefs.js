@@ -97,6 +97,21 @@ export default class SyncthingToggleExtensionPreferences extends ExtensionPrefer
 			Gio.SettingsBindFlags.DEFAULT
 		)
 
+		const startOnLoginSwitch = new Adw.SwitchRow({
+			title: _('Start on login'),
+			subtitle: _(
+				'Keep Syncthing starting at login even after you stop sharing for this session. Takes effect the next time sharing is started or stopped. Ignored when Start/Stop only is on.'
+			),
+		})
+
+		group.add(startOnLoginSwitch)
+		this._window._settings.bind(
+			'start-on-login',
+			startOnLoginSwitch,
+			'active',
+			Gio.SettingsBindFlags.DEFAULT
+		)
+
 		//#endregion
 
 		//#region about button
