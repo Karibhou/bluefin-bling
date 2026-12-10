@@ -99,7 +99,8 @@ class SyncthingSharingIntegration(unittest.TestCase):
                     # After three forced redials in two minutes it waits for the
                     # per-address redial interval (20s by default), which alone can
                     # exceed a 30s eventually() window on a slow runner.
-                    options.find("reconnectionIntervalS").text = "1"
+                    # Syncthing raises anything below 5 to 5, so 5 is the floor.
+                    options.find("reconnectionIntervalS").text = "5"
                     for address in options.findall("listenAddress"):
                         options.remove(address)
                     listen = port()
