@@ -94,6 +94,12 @@ class SyncthingSharingIntegration(unittest.TestCase):
                     for key in ("globalAnnounceEnabled", "localAnnounceEnabled", "relaysEnabled",
                                 "natEnabled", "crashReportingEnabled"):
                         options.find(key).text = "false"
+                    # The test drops the link on purpose (pause/resume, restart) and
+                    # Syncthing drops it itself while a folder restarts on share.
+                    # After three forced redials in two minutes it waits for the
+                    # per-address redial interval (20s by default), which alone can
+                    # exceed a 30s eventually() window on a slow runner.
+                    options.find("reconnectionIntervalS").text = "1"
                     for address in options.findall("listenAddress"):
                         options.remove(address)
                     listen = port()
